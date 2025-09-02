@@ -1,16 +1,37 @@
-# This is a sample Python script.
+import turtle
+import pandas as pd
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+screen=turtle.Screen()
+screen.title("States_Guessing_Game")
+image="blank_states_img.gif"
+screen.addshape(image)
+turtle.shape(image)
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+data = pd.read_csv("50_states.csv")
+all_states =data.state.to_list()
+guessed_state=[]
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+while len(guessed_state)<50:
+    answer_state=screen.textinput(title=f"{len(guessed_state)}/50 state is guessed",prompt="which state is this ??").title()
+    if answer_state=="Exit":
+         missing_state=[]
+         for state in all_states:
+             if state not in guessed_state:
+                 missing_state.append(state)
+         new_data=pd.DataFrame(missing_state)
+         new_data.to_csv("Missed state")
+         break
+    if answer_state in all_states:
+        guessed_state.append(answer_state)
+        t=turtle.Turtle()
+        t.hideturtle()
+        t.penup()
+        state_data = data[data.state == answer_state]
+        t.goto(state_data.x.item(),state_data.y.item())
+        t.write(answer_state)
+
+
+
